@@ -1,0 +1,21 @@
+{
+  "updated_at": 1778530723.9776115,
+  "design_spec": {
+    "goal": "Battery-powered capacitive soil moisture sensor that sounds an electromagnetic buzzer when the plant soil is too dry, 3.3V MCU-friendly, INR budget around 1000.",
+    "summary": "Design in progress...",
+    "bom": [],
+    "schematic": {
+      "nodes": [],
+      "edges": []
+    },
+    "power": {
+      "branches": [],
+      "avg_mA": 0.0,
+      "peak_mA": 0.0
+    },
+    "battery": null,
+    "cost_total": 0.0,
+    "currency": "INR",
+    "status": "in_progress"
+  }
+}

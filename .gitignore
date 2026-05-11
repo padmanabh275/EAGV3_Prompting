@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+prefab/node_modules/
+prefab/.ui-dev.log
+prefab/dist/
+prefab/public/user_response.json
+data/designs/*.json
+!data/designs/.gitkeep

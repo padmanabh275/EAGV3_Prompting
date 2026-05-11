@@ -1,0 +1,141 @@
+{
+  "mcus": [
+    {
+      "part_id": "ATTINY85",
+      "label": "ATtiny85",
+      "vcc_min": 1.8,
+      "vcc_max": 5.5,
+      "i_active_mA": 1.5,
+      "i_sleep_mA": 0.005,
+      "package": "DIP-8",
+      "notes": "Low-power 8-bit MCU; supports ADC and PWM."
+    },
+    {
+      "part_id": "ESP32-C3-MINI",
+      "label": "ESP32-C3 Mini",
+      "vcc_min": 3.0,
+      "vcc_max": 3.6,
+      "i_active_mA": 80,
+      "i_sleep_mA": 0.005,
+      "package": "Module",
+      "notes": "Wi-Fi capable; high active current."
+    },
+    {
+      "part_id": "ATMEGA328P",
+      "label": "ATmega328P",
+      "vcc_min": 1.8,
+      "vcc_max": 5.5,
+      "i_active_mA": 4.0,
+      "i_sleep_mA": 0.01,
+      "package": "DIP-28",
+      "notes": "Arduino Uno's MCU."
+    }
+  ],
+  "sensors": [
+    {
+      "part_id": "SOIL-MOIST-CAP-V1.2",
+      "label": "Capacitive soil moisture sensor v1.2",
+      "category": "moisture",
+      "vcc_min": 3.3,
+      "vcc_max": 5.5,
+      "i_active_mA": 5.0,
+      "output": "analog",
+      "notes": "Capacitive probe; no corrosion."
+    },
+    {
+      "part_id": "DHT22",
+      "label": "DHT22 temperature/humidity",
+      "category": "humidity",
+      "vcc_min": 3.3,
+      "vcc_max": 5.5,
+      "i_active_mA": 1.5,
+      "output": "digital",
+      "notes": "1-wire-ish protocol; 0.5 Hz max sample rate."
+    },
+    {
+      "part_id": "LDR-GL5528",
+      "label": "GL5528 photocell",
+      "category": "light",
+      "vcc_min": 0,
+      "vcc_max": 50,
+      "i_active_mA": 0.1,
+      "output": "analog",
+      "notes": "Use with pull-up resistor."
+    }
+  ],
+  "outputs": [
+    {
+      "part_id": "BUZZER-PIEZO-3V",
+      "label": "3V piezo buzzer",
+      "category": "buzzer",
+      "vcc_min": 1.5,
+      "vcc_max": 5.0,
+      "i_active_mA": 12.0,
+      "notes": "Active buzzer; drive directly from MCU pin."
+    },
+    {
+      "part_id": "LED-RED-5MM",
+      "label": "5mm red LED",
+      "category": "led",
+      "vf": 2.0,
+      "i_typ_mA": 10,
+      "notes": "Standard indicator."
+    },
+    {
+      "part_id": "LED-GREEN-5MM",
+      "label": "5mm green LED",
+      "category": "led",
+      "vf": 2.1,
+      "i_typ_mA": 10,
+      "notes": "Standard indicator."
+    }
+  ],
+  "resistors": [
+    { "part_id": "RES-100R-1/4W",  "label": "100 ohm 1/4 W",  "r_ohm": 100,  "p_w": 0.25 },
+    { "part_id": "RES-220R-1/4W",  "label": "220 ohm 1/4 W",  "r_ohm": 220,  "p_w": 0.25 },
+    { "part_id": "RES-300R-1/4W",  "label": "300 ohm 1/4 W",  "r_ohm": 300,  "p_w": 0.25 },
+    { "part_id": "RES-470R-1/4W",  "label": "470 ohm 1/4 W",  "r_ohm": 470,  "p_w": 0.25 },
+    { "part_id": "RES-1K-1/4W",    "label": "1 kohm 1/4 W",   "r_ohm": 1000, "p_w": 0.25 },
+    { "part_id": "RES-10K-1/4W",   "label": "10 kohm 1/4 W",  "r_ohm": 10000, "p_w": 0.25 }
+  ],
+  "capacitors": [
+    { "part_id": "CAP-100N-50V",  "label": "100 nF ceramic 50 V",  "c_f": 1e-7, "v_max": 50 },
+    { "part_id": "CAP-10U-16V",   "label": "10 uF electrolytic 16 V", "c_f": 1e-5, "v_max": 16 }
+  ],
+  "transistors": [
+    {
+      "part_id": "2N7000",
+      "label": "2N7000 N-MOSFET",
+      "kind": "n-mosfet",
+      "vgs_th_v": 2.1,
+      "id_max_a": 0.2,
+      "notes": "Logic-level low-side switch."
+    }
+  ],
+  "batteries": [
+    {
+      "part_id": "CR2032",
+      "label": "CR2032 coin cell",
+      "chemistry": "Li-MnO2",
+      "v_nom": 3.0,
+      "capacity_mAh": 220,
+      "notes": "Pulse current limited."
+    },
+    {
+      "part_id": "AA-ALK-X2",
+      "label": "2x AA alkaline",
+      "chemistry": "Alkaline",
+      "v_nom": 3.0,
+      "capacity_mAh": 2500,
+      "notes": "Series pair; voltage falls under load."
+    },
+    {
+      "part_id": "18650-LIION",
+      "label": "18650 Li-ion",
+      "chemistry": "Li-ion",
+      "v_nom": 3.7,
+      "capacity_mAh": 2600,
+      "notes": "Requires protection circuit."
+    }
+  ]
+}

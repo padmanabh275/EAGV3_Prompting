@@ -1,0 +1,11 @@
+{
+  "explicit_reasoning": true,
+  "structured_output": true,
+  "tool_separation": true,
+  "conversation_loop": true,
+  "instructional_framing": true,
+  "internal_self_checks": true,
+  "reasoning_type_awareness": true,
+  "fallbacks": true,
+  "overall_clarity": "Strong: schema-bound JSON turns validated with pydantic, mandatory CHECK after every numeric TOOL_CALL with documented tolerance, seven explicit reasoning-type tags, four named FALLBACK kinds, two worked examples (LED current limiting and an under-specified-goal ASK_USER), and a final output-discipline rule that forbids any text outside the JSON object."
+}
