@@ -244,6 +244,26 @@ def _resolve_mode(args: argparse.Namespace) -> tuple[list[str], str]:
     if args.replay:
         return ["--replay", args.replay], f"replay {args.replay}"
     if os.environ.get("OPENAI_API_KEY"):
+        try:
+            import openai  # noqa: F401
+        except ImportError:
+            if DEFAULT_TRANSCRIPT.exists():
+                print(
+                    "[run] OPENAI_API_KEY is set but the 'openai' package is not installed; "
+                    f"falling back to replay {DEFAULT_TRANSCRIPT.name}. "
+                    "Install dependencies with: python -m pip install -r requirements.txt",
+                    flush=True,
+                )
+                return (
+                    ["--replay", str(DEFAULT_TRANSCRIPT)],
+                    f"replay {DEFAULT_TRANSCRIPT.name} (openai missing)",
+                )
+            raise SystemExit(
+                "OPENAI_API_KEY is set but the 'openai' package is not installed, "
+                "and no default transcript exists. Run:\n"
+                "  python -m pip install -r requirements.txt\n"
+                "Or pass --replay <path.jsonl>."
+            )
         return [], f"live OpenAI ({os.environ.get('OPENAI_MODEL', 'gpt-4o-mini')})"
     if DEFAULT_TRANSCRIPT.exists():
         print("[run] OPENAI_API_KEY not set; falling back to recorded transcript.", flush=True)

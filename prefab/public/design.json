@@ -1,21 +1,148 @@
 {
-  "updated_at": 1778530723.9776115,
+  "updated_at": 1778697664.59513,
   "design_spec": {
-    "goal": "Battery-powered capacitive soil moisture sensor that sounds an electromagnetic buzzer when the plant soil is too dry, 3.3V MCU-friendly, INR budget around 1000.",
-    "summary": "Design in progress...",
-    "bom": [],
+    "goal": "battery-powered moisture sensor that buzzes when soil is dry",
+    "summary": "An ATtiny85-based moisture monitor: a capacitive soil probe is sampled briefly every few seconds while the MCU is otherwise asleep; when the reading crosses the dry threshold a piezo buzzer driven directly from a GPIO pin signals the user. Power comes from a single 18650 Li-ion cell.",
+    "bom": [
+      {
+        "ref": "U1",
+        "part_id": "ATTINY85",
+        "qty": 1,
+        "unit_price": 100.2,
+        "currency": "INR"
+      },
+      {
+        "ref": "U2",
+        "part_id": "SOIL-MOIST-CAP-V1.2",
+        "qty": 1,
+        "unit_price": 150.3,
+        "currency": "INR"
+      },
+      {
+        "ref": "BZ1",
+        "part_id": "BUZZER-PIEZO-3V",
+        "qty": 1,
+        "unit_price": 33.4,
+        "currency": "INR"
+      },
+      {
+        "ref": "BAT1",
+        "part_id": "18650-LIION",
+        "qty": 1,
+        "unit_price": 267.2,
+        "currency": "INR"
+      }
+    ],
     "schematic": {
-      "nodes": [],
-      "edges": []
+      "nodes": [
+        {
+          "id": "BAT1",
+          "kind": "battery",
+          "label": "18650 Li-ion"
+        },
+        {
+          "id": "U1",
+          "kind": "mcu",
+          "label": "ATtiny85"
+        },
+        {
+          "id": "U2",
+          "kind": "sensor",
+          "label": "Capacitive probe"
+        },
+        {
+          "id": "BZ1",
+          "kind": "buzzer",
+          "label": "Piezo 3V"
+        },
+        {
+          "id": "GND",
+          "kind": "rail",
+          "label": "GND"
+        }
+      ],
+      "edges": [
+        {
+          "from_": "BAT1.+",
+          "to": "U1.VCC",
+          "label": "3.7V"
+        },
+        {
+          "from_": "BAT1.+",
+          "to": "U2.VCC",
+          "label": "3.7V"
+        },
+        {
+          "from_": "U1.PB2",
+          "to": "U2.OUT",
+          "label": "ADC in"
+        },
+        {
+          "from_": "U1.PB1",
+          "to": "BZ1.+",
+          "label": "GPIO drive"
+        },
+        {
+          "from_": "BZ1.-",
+          "to": "GND",
+          "label": "return"
+        },
+        {
+          "from_": "U1.GND",
+          "to": "GND",
+          "label": "return"
+        },
+        {
+          "from_": "U2.GND",
+          "to": "GND",
+          "label": "return"
+        },
+        {
+          "from_": "BAT1.-",
+          "to": "GND",
+          "label": "return"
+        }
+      ]
     },
     "power": {
-      "branches": [],
-      "avg_mA": 0.0,
-      "peak_mA": 0.0
+      "branches": [
+        {
+          "name": "mcu_sleep",
+          "V": 3.7,
+          "I_mA": 0.005,
+          "duty": 0.95
+        },
+        {
+          "name": "mcu_wake",
+          "V": 3.7,
+          "I_mA": 1.5,
+          "duty": 0.05
+        },
+        {
+          "name": "sensor_active",
+          "V": 3.7,
+          "I_mA": 5.0,
+          "duty": 0.05
+        },
+        {
+          "name": "buzzer_active",
+          "V": 3.7,
+          "I_mA": 12.0,
+          "duty": 0.01
+        }
+      ],
+      "avg_mA": 0.44975,
+      "peak_mA": 12.0
     },
-    "battery": null,
-    "cost_total": 0.0,
+    "battery": {
+      "chemistry": "Li-ion",
+      "capacity_mAh": 2600.0,
+      "derating": 0.8,
+      "life_hours": 4624.79,
+      "life_days": 192.7
+    },
+    "cost_total": 551.1,
     "currency": "INR",
-    "status": "in_progress"
+    "status": "done"
   }
 }

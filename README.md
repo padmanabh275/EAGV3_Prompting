@@ -269,6 +269,7 @@ electronics-designer/
 │   ├── moisture_sensor_transcript.jsonl   <- replayable trace
 │   └── moisture_sensor_transcript.md      <- walkthrough
 ├── scripts/
+│   ├── e2e_check.py               <- pytest + prefab build + headless replay run.py
 │   └── grade_prompt.py            <- standalone live grader; writes rubric_verdict.json
 ├── rubric_verdict.json            <- last verdict produced (see "Rubric verdict" above)
 └── README.md
@@ -299,9 +300,18 @@ require a CHECK turn.
 pytest tests/ -v
 ```
 
-Expected: **27 passed, 1 skipped** without `OPENAI_API_KEY`, **28 passed**
-with it. The single skip is the live evaluator test; everything else runs
-fully offline.
+Expected: all tests **pass**; **one skipped** without `OPENAI_API_KEY` (the
+live evaluator in `tests/test_rubric_pass.py`). With a key set, that test runs
+too.
+
+One chained offline check (pytest + `prefab` production build + headless replay
+`run.py`):
+
+```bash
+python -m scripts.e2e_check
+```
+
+Requires `npm install` in `prefab/` first so `npm run build` can run.
 
 ---
 
